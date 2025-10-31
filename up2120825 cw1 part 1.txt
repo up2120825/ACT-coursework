@@ -1,0 +1,75 @@
+Item 1
+
+**unix**
+
+(1) Consider the following code:
+
+program CW1
+integer i, j, k
+real*8  a(512,512,512)
+open(unit=6, file=’output.txt’, status=’unknown’)
+do i = 1, 512
+  do j = 1, 512
+do k = 1, 512
+      a(i,j,k) = 100 * dexp(pi/2).
+      write(6,*) a(i,j,k)
+enddo enddo
+enddo
+close(unit=6)
+end
+
+(a) name 3 ways in which this code can be optimized, be specific. (6 marks)
+reorder the loop from running the order i j k to k j i for more efficient memory usage
+take the calculation 100 * dexp(pi/2) outside of the loop and assign to a variable
+calculate the variable using 100 * exp(pi*0.5) for faster calculatrion
+
+(b) what in addition to (a) can be done to speed this code up at runtime? (2 marks)
+compile the code using -O2 for more optimizations
+
+(c) how large in bytes will be the output file? (2 marks)
+8 bytes per number * (512x512x512 numbers)
+=1,073,741,824 bytes
+
+(d) the world’s first real supercomputer, the Cray-1 which debuted in 1976, had 170 MB of RAM. Could you have run this code on that machine (why or why not)? (2 marks)	
+no, the output is larger than 170mb
+
+(2) You want to submit a run with zeusmp.x to Sciama on 512 cores to run for 24 hours. Modify the batch sub- mission script in the supercomputing primer to do this, assuming 16 cores per node and executing an MPI version of the code. (5 marks).
+#!/bin/bash
+#PBS -l walltime=24:00:00
+#PBS -l nodes=32:ppn=16
+#PBS -d /users/username/ZEUS-MP
+mpirun -np 32 ./zeusmp.x zeusmp.param > log.out
+
+(3) You have a file containing the following vegetables:
+tomato
+cucumber
+broccoli
+potato
+lettuce
+cabbage
+carrot 
+celery
+
+(a) what unix command would you use to find ’cucumber’ and print it to the screen? Be efficient. (2 marks)
+grep cucumber veglist.txt
+
+(b) what unix command would you use to instead output cucumber to the file ’output.txt’? (2 marks)
+$grep apple veglist.txt > output.txt
+
+(c) what unix command would you use to add ’cabbage’ to output.txt? (2 marks)
+printf "cabbage" >> output.txt 
+
+(d) what unix command would you use to then move output.txt to the directory one level above the current one? (2 marks)
+mv output.txt ..
+
+**Github**
+
+(4) You are tasked with making a pull request that adds a new feature to some existing code kept in a GitHub repository, what process (workflow) would you follow?  Assume you have already cloned the repository to your local computer. (3)
+GitHub, new branch, give it an appropriate name for the new feature, make your changes on the new branch, then on GitHub make a new pull request to the main branch. give the pull request an appropriate title and detail the changes made with the new feature, then make a merge pull request to merge the branches
+
+git pull
+git commit -am "fucked it"
+git push
+ 
+(5) What information should you include in the pull request from the previous question? (2)
+ detail the changes made to the code and the features added
